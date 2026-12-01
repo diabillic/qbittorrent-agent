@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!qbittorrent_agent/
+**/__pycache__
+**/*.pyc
