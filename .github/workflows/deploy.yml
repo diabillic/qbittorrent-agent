@@ -50,6 +50,8 @@ jobs:
 
       - name: Render agent.env
         env:
+          ALERT_RELAY_URL: ${{ vars.ALERT_RELAY_URL }}
+          ALERT_TOKEN: ${{ secrets.ALERT_TOKEN }}
           QBIT_URL: ${{ vars.QBIT_URL }}
           QBIT_USERNAME: ${{ vars.QBIT_USERNAME }}
           REPORT_HOUR: ${{ vars.REPORT_HOUR }}
@@ -71,7 +73,7 @@ jobs:
           mkdir -p stage/context
           cp -r qbittorrent_agent requirements.txt Dockerfile .dockerignore stage/context/
           (umask 077; : > stage/agent.env)
-          for v in QBIT_URL QBIT_USERNAME REPORT_HOUR CHECK_MINUTES MAX_RATIO MAX_AGE_DAYS KEEP_TAGS REMOVE AGENT_BUS_PORT APPROVAL_MODE QBIT_PASSWORD NOTIFY_URLS AGENT_BUS_TOKEN APPROVAL_NOTIFY_URLS; do
+          for v in ALERT_RELAY_URL ALERT_TOKEN QBIT_URL QBIT_USERNAME REPORT_HOUR CHECK_MINUTES MAX_RATIO MAX_AGE_DAYS KEEP_TAGS REMOVE AGENT_BUS_PORT APPROVAL_MODE QBIT_PASSWORD NOTIFY_URLS AGENT_BUS_TOKEN APPROVAL_NOTIFY_URLS; do
             if [ -n "${!v}" ]; then printf '%s=%s\n' "$v" "${!v}" >> stage/agent.env; fi
           done
           publish=""
